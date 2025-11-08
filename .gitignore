@@ -1,0 +1,12 @@
+# Virtual environment
+.venv/
+
+# Local memory
+.mem/
+
+# Environment variables
+.env
+
+# Cache / system files
+__pycache__/
+.DS_Store

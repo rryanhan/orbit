@@ -10,11 +10,11 @@ Previous knobs: {prev_knobs_json}
 3. Propose one adjustment to knobs (morning_bias ±0.2, toggle avoid_evenings, max_daily_blocks ±1, chunk_minutes 25|40|50)
 
 Return valid JSON:
-{
+{{
  "summary":"...",
  "what_worked":[...],
  "what_failed":[...],
  "hypotheses":[...],
- "adjustments":[{"knob":"...","delta":...}],
- "new_knobs": {...merged+adjusted...}
-}
+ "adjustments":[{{"knob":"...","delta":...}}],
+ "new_knobs": {{...merged+adjusted...}}
+}}

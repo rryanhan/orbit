@@ -1,10 +1,22 @@
+# core/llm_factory.py
 import os
-from langchain.llms import HuggingFaceHub
+import requests
 
-# Modular LLM factory to easily swap out LLMs in the future
 def get_llm():
-    """Return the HF Minstral model as LangChain LLM"""
-    return HuggingFaceHub(
-        repo_id=os.getenv("HF_MODEL", "minstralai/Mistral-7B-Instruct"),
-        model_kwargs={"temperature": float(os.getenv("MODEL_TEMP", 0.2))}
-    )
+    """Return a local Ollama model wrapper that mimics the LangChain interface."""
+
+    model = os.getenv("OLLAMA_MODEL", "mistral")
+
+    class OllamaWrapper:
+        def invoke(self, prompt: str) -> str:
+            response = requests.post(
+                "http://localhost:11434/api/generate",
+                json={"model": model, "prompt": prompt, "stream": False}
+            )
+            if response.status_code == 200:
+                data = response.json()
+                return data.get("response", "")
+            else:
+                raise RuntimeError(f"Ollama error {response.status_code}: {response.text}")
+
+    return OllamaWrapper()

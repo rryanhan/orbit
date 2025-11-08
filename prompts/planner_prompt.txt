@@ -11,5 +11,12 @@ Rules:
 - Do not exceed max_daily_blocks per day.
 - Each block lasts chunk_minutes minutes.
 
-Output strictly valid JSON:
-{"by_day":{"YYYY-MM-DD":[{"task_id":"...", "start":"HH:MM","minutes":50}]}}
+Output only valid JSON, with keys and strings in double quotes.
+Do not include any text outside the JSON.
+Example format:
+{{
+  "by_day": {{
+    "YYYY-MM-DD": [{{"task_id": "..."}}]
+  }}
+}}
+
